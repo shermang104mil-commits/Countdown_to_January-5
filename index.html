@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sherman George — 7-Day Birthday Countdown</title>
+  <title>Sherman George — A Seven-Day Journey to January 5</title>
+  <meta name="description" content="Join me on a seven-day journey to January 5 — reflections, clarity, growth and momentum." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <!-- Replace the two placeholder URLs below with your published GitHub Pages URL.
+       The og:image URL must be an absolute HTTPS URL to the existing cover photo. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="A Seven-Day Journey — Join Me on the Journey to January 5" />
+  <meta property="og:description" content="Seven days of reflection, clarity, growth and momentum. Join me on the journey to January 5." />
+  <meta property="og:url" content="https://YOUR-GITHUB-PAGES-URL/" />
+  <meta property="og:image" content="https://YOUR-GITHUB-PAGES-URL/1000960814.jpg" />
+  <meta property="og:image:alt" content="The Royal Son — January 5 Journey" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A Seven-Day Journey — Join Me on the Journey to January 5" />
+  <meta name="twitter:description" content="Seven days of reflection, clarity, growth and momentum." />
+  <meta name="twitter:image" content="https://YOUR-GITHUB-PAGES-URL/1000960814.jpg" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Cinzel -->
@@ -229,6 +243,24 @@
       color: rgba(200, 169, 110, 0.55);
       cursor: default;
     }
+
+    .private-form-field {
+      width: 100%;
+      border-radius: 0.75rem;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e4e4e7;
+      padding: 0.75rem 0.875rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .private-form-field:focus {
+      border-color: rgba(200, 169, 110, 0.65);
+      box-shadow: 0 0 0 3px rgba(200, 169, 110, 0.10);
+    }
+    .private-form-field::placeholder { color: #71717a; }
+    .form-status:empty { display: none; }
+    .form-status { min-height: 1.25rem; font-size: 0.8rem; }
   </style>
 </head>
 <body class="antialiased selection:bg-gold/30 selection:text-white">
@@ -238,7 +270,7 @@
   <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 pb-24">
     <header class="text-center mb-10 sm:mb-12">
       <p class="text-[11px] sm:text-xs uppercase tracking-[0.35em] text-gold/80 mb-3">
-        A 7-Day Journey to the Big Day
+        A Seven-Day Journey
       </p>
       <div class="mb-3">
         <span id="header-status-pill" class="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] px-3.5 py-1 rounded-full border border-gold/35 bg-gold/10 text-gold-light font-medium">
@@ -249,7 +281,7 @@
         Sherman George
       </h1>
       <p class="text-sm sm:text-base text-zinc-400 font-light tracking-wide max-w-xl mx-auto">
-        Counting down to January 5 &bull; Reflections, clarity, and momentum
+        Join me on the journey to January 5 &bull; Reflections, clarity, and momentum
       </p>
     </header>
 
@@ -312,15 +344,15 @@
           </button>
         </div>
         <p id="share-toast" class="text-[11px] text-gold-light/90 mt-3 h-4 opacity-0 transition-opacity duration-300">
-          Link copied — personal notes remain private on your device.
+          Your share link will appear here.
         </p>
       </div>
     </section>
 
-    <section aria-label="7-Day Birthday Timeline" class="relative">
+    <section aria-label="Seven-Day Journey Timeline" class="relative">
       <div class="flex items-center justify-between mb-6 px-1">
         <h2 class="font-serif text-lg sm:text-xl text-champagne tracking-wider">The 7-Day Ascent</h2>
-        <span class="text-[11px] text-zinc-400">Tap any day to reflect or add a note</span>
+        <span class="text-[11px] text-zinc-400">Tap any unlocked day to explore</span>
       </div>
 
       <div class="relative pl-9 sm:pl-12">
@@ -331,19 +363,63 @@
       </div>
     </section>
 
+
+    <section id="private-message" class="luxury-card rounded-2xl p-6 sm:p-8 mt-10 sm:mt-12" aria-labelledby="private-message-heading">
+      <div class="max-w-2xl mx-auto">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-gold/80 mb-2">A Personal Note</p>
+        <h2 id="private-message-heading" class="font-serif text-xl sm:text-2xl text-champagne tracking-wide mb-2">Leave Me a Private Message</h2>
+        <p class="text-sm text-zinc-400 font-light leading-relaxed mb-6">
+          If you'd like to share a thought or a message along the journey, you can send it here.
+          Your submission is sent privately through Formspree and will not be displayed on this page.
+        </p>
+
+        <div data-fs-success class="form-status text-gold-light mb-3" role="status" aria-live="polite"></div>
+        <div data-fs-error class="form-status text-red-300 mb-3" role="alert" aria-live="assertive"></div>
+
+        <form id="private-message-form" action="https://formspree.io/f/xpprbbgv" method="POST" class="space-y-4">
+          <input type="hidden" name="_subject" value="Private message — January 5 Journey" />
+
+          <div>
+            <label for="visitor-name" class="block text-xs text-zinc-400 mb-1.5">Your Name <span class="text-zinc-600">(optional)</span></label>
+            <input class="private-form-field" type="text" id="visitor-name" name="name" placeholder="Your name" autocomplete="name" data-fs-field />
+            <span data-fs-error="name" class="block text-xs text-red-300 mt-1"></span>
+          </div>
+
+          <div>
+            <label for="visitor-email" class="block text-xs text-zinc-400 mb-1.5">Your Email <span class="text-zinc-600">(optional)</span></label>
+            <input class="private-form-field" type="email" id="visitor-email" name="email" placeholder="Your email address" autocomplete="email" data-fs-field />
+            <span data-fs-error="email" class="block text-xs text-red-300 mt-1"></span>
+          </div>
+
+          <div>
+            <label for="visitor-message" class="block text-xs text-zinc-400 mb-1.5">Your Message <span class="text-gold-light">*</span></label>
+            <textarea class="private-form-field" id="visitor-message" name="message" rows="5" placeholder="Write your private message here..." required data-fs-field></textarea>
+            <span data-fs-error="message" class="block text-xs text-red-300 mt-1"></span>
+          </div>
+
+          <div class="hidden" aria-hidden="true">
+            <label for="visitor-website">Leave this field empty</label>
+            <input type="text" id="visitor-website" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <button type="submit" data-fs-submit-btn class="btn-gold rounded-full px-7 py-3 text-xs sm:text-sm font-semibold uppercase tracking-widest cursor-pointer">
+            Send Private Message
+          </button>
+        </form>
+        <p class="text-[10px] text-zinc-500 mt-4 leading-relaxed">
+          Please do not include sensitive personal or financial information. Your message is handled by Formspree for delivery and processing.
+        </p>
+      </div>
+    </section>
+
     <footer class="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
-      <span>A 7-Day Journey &bull; Counting down to January 5</span>
-      <button id="btn-owner-preview" type="button" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 hover:border-gold/35 text-zinc-500 hover:text-gold-light transition-colors cursor-pointer" aria-pressed="false">
-        <span id="owner-preview-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-600 transition-colors"></span>
-        <span id="owner-preview-label">Preview All Days (Owner): Off</span>
-      </button>
+      <span>A Seven-Day Journey &bull; January 5</span>
     </footer>
   </main>
 
   <script>
     const TARGET_ISO = '2027-01-05T00:00:00-04:00';
     const START_ISO  = '2026-12-29T00:00:00-04:00';
-    const STORAGE_KEY = 'sherman_bday_notes_v2';
 
     const DAYS = [
       {
@@ -432,22 +508,14 @@
     let isPlaying = false;
     let playTimer = null;
     let hasCelebratedAuto = false;
-    let ownerPreviewMode = false;
 
-    const isDayUnlocked = (day) => ownerPreviewMode || Date.now() >= new Date(day.unlockIso).getTime();
+    const isDayUnlocked = (day) => Date.now() >= new Date(day.unlockIso).getTime();
     const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
     const formatHMS = (ms) => {
       const s = Math.max(0, Math.floor(ms / 1000));
       return `${pad2(Math.floor(s / 3600))}:${pad2(Math.floor((s % 3600) / 60))}:${pad2(s % 60)}`;
     };
     const escapeHtml = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-    function loadNotes() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
-    }
-    function saveNote(dayId, text) {
-      try { const n = loadNotes(); n[dayId] = text; localStorage.setItem(STORAGE_KEY, JSON.stringify(n)); } catch {}
-    }
 
     function getASTDateString() {
       try {
@@ -464,7 +532,6 @@
       const now = Date.now();
       const firstUnlock = new Date(DAYS[0].unlockIso).getTime();
       const finaleUnlock = new Date(DAYS[DAYS.length - 1].unlockIso).getTime();
-      if (ownerPreviewMode) { pill.textContent = 'Owner Preview • All Days Unlocked'; return; }
       if (now < firstUnlock) { pill.textContent = 'Waiting for Day 1'; return; }
       if (now >= finaleUnlock) { pill.textContent = 'The Turn Is Live • Celebrate'; return; }
       const liveDays = DAYS.slice(0, 7).filter((d) => now >= new Date(d.unlockIso).getTime()).length;
@@ -473,13 +540,14 @@
 
     function renderTimeline() {
       const container = document.getElementById('timeline-container');
-      const notes = loadNotes();
       const todayAST = getASTDateString();
       const now = Date.now();
       const unlockedFlags = DAYS.map((d) => isDayUnlocked(d));
       const nextLockedIndex = unlockedFlags.findIndex((u) => !u);
       const latestUnlocked = unlockedFlags.lastIndexOf(true);
-      activeIndex = latestUnlocked !== -1 ? latestUnlocked : 0;
+      if (activeIndex < 0 || activeIndex >= DAYS.length || !unlockedFlags[activeIndex]) {
+        activeIndex = latestUnlocked !== -1 ? latestUnlocked : 0;
+      }
 
       container.innerHTML = '';
 
@@ -488,7 +556,6 @@
         const isNextLocked = index === nextLockedIndex;
         const isToday = day.dateStr === todayAST;
         const isOpen = isUnlocked && index === activeIndex;
-        const savedNote = notes[day.id] || '';
 
         const wrapper = document.createElement('div');
         wrapper.className = 'relative';
@@ -544,12 +611,11 @@
                     <img src="${day.image}" alt="${escapeHtml(day.imageAlt || day.title)}" loading="lazy" onerror="this.parentElement.classList.add('img-missing')" />
                     <div class="photo-fallback">
                       <span class="text-[11px] uppercase tracking-[0.22em] text-gold/90 mb-1">${day.title} Photo</span>
-                      <span class="text-xs text-zinc-400">Place <code class="text-gold-light">${day.image}</code> in the same folder on Netlify</span>
+                      <span class="text-xs text-zinc-400">Keep <code class="text-gold-light">${day.image}</code> in the same folder as this HTML file on GitHub Pages</span>
                     </div>
                   </figure>
                   <blockquote class="border-l-2 border-gold/60 pl-3.5 italic text-sm text-gold-light/95 mb-4">“${escapeHtml(day.quote)}”</blockquote>
-                  <label class="block text-xs text-zinc-400 mb-1.5" for="note-${day.id}">${escapeHtml(day.prompt)}</label>
-                  <textarea id="note-${day.id}" rows="2" placeholder="Private note (saved only on your device)..." class="w-full rounded-xl bg-black/50 border border-white/10 focus:border-gold/50 focus:outline-none px-3.5 py-2.5 text-sm text-zinc-200">${escapeHtml(savedNote)}</textarea>
+                  <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${escapeHtml(day.prompt)}</p>
                 </div>
               </div>
             </div>
@@ -570,7 +636,6 @@
             document.querySelectorAll('#timeline-container .node-dot').forEach((el, i) => el.classList.toggle('active-node', i === index));
           });
 
-          card.querySelector('textarea').addEventListener('input', (e) => saveNote(day.id, e.target.value));
         }
 
         wrapper.appendChild(node);
@@ -620,23 +685,35 @@
       runStep();
     });
 
-    document.getElementById('btn-owner-preview').addEventListener('click', () => {
-      ownerPreviewMode = !ownerPreviewMode;
-      const btn = document.getElementById('btn-owner-preview');
-      const dot = document.getElementById('owner-preview-dot');
-      const lbl = document.getElementById('owner-preview-label');
-      btn.setAttribute('aria-pressed', String(ownerPreviewMode));
-      dot.className = `w-1.5 h-1.5 rounded-full transition-colors ${ownerPreviewMode ? 'bg-gold-light' : 'bg-zinc-600'}`;
-      lbl.textContent = `Preview All Days (Owner): ${ownerPreviewMode ? 'On' : 'Off'}`;
-      updateHeaderStatusPill();
-      renderTimeline();
-    });
-
     document.getElementById('btn-share').addEventListener('click', async () => {
       const toast = document.getElementById('share-toast');
-      try { await navigator.clipboard.writeText(window.location.href); } catch {}
+      let copied = false;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(window.location.href);
+          copied = true;
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = window.location.href;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          copied = document.execCommand('copy');
+          temp.remove();
+        }
+      } catch (error) {
+        copied = false;
+      }
+
+      toast.textContent = copied
+        ? 'Share link copied successfully.'
+        : 'Unable to copy automatically. Please copy the page address from your browser.';
       toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 2600);
+      clearTimeout(window.shareToastTimer);
+      window.shareToastTimer = setTimeout(() => toast.classList.add('opacity-0'), 3200);
     });
 
     // Canvas confetti
@@ -716,5 +793,17 @@
     tickCountdown();
     setInterval(tickCountdown, 1000);
   </script>
+
+  <!-- Formspree AJAX integration for the private visitor message form -->
+  <script>
+    window.formspree = window.formspree || function () {
+      (formspree.q = formspree.q || []).push(arguments);
+    };
+    formspree('initForm', {
+      formElement: '#private-message-form',
+      formId: 'xpprbbgv'
+    });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
