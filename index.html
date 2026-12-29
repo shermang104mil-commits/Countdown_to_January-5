@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sherman George — 7-Day Birthday Countdown</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+          },
+          colors: {
+            obsidian: '#0a0a0c',
+            charcoal: '#121216',
+            gold: {
+              light: '#f3e5ab',
+              DEFAULT: '#c8a96e',
+              deep: '#9a7b42',
+            },
+            champagne: '#e8dcc4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0a0a0c;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(200, 169, 110, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(200, 169, 110, 0.04) 0%, transparent 40%);
+      color: #f4f4f5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .watermark {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(200, 200, 205, 0.16);
+      pointer-events: none;
+      user-select: none;
+      z-index: 40;
+    }
+
+    .gold-text {
+      background: linear-gradient(120deg, #b89655 0%, #f3e5ab 45%, #c8a96e 70%, #9a7b42 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 7s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .timeline-track {
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .timeline-track-fill {
+      background: linear-gradient(180deg, #c8a96e 0%, #f3e5ab 50%, #c8a96e 100%);
+      box-shadow: 0 0 14px rgba(200, 169, 110, 0.55);
+      transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .luxury-card {
+      background: linear-gradient(145deg, rgba(22, 22, 27, 0.92), rgba(14, 14, 18, 0.96));
+      border: 1px solid rgba(200, 169, 110, 0.18);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.75);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .luxury-card:hover {
+      border-color: rgba(200, 169, 110, 0.42);
+    }
+
+    .luxury-card.active-card {
+      border-color: rgba(243, 229, 171, 0.65);
+      box-shadow: 0 0 28px rgba(200, 169, 110, 0.16), 0 16px 36px -12px rgba(0, 0, 0, 0.85);
+    }
+
+    .luxury-card.finale-card {
+      background: linear-gradient(145deg, rgba(32, 27, 19, 0.95), rgba(15, 14, 16, 0.98));
+      border: 1px solid rgba(200, 169, 110, 0.5);
+    }
+
+    .card-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .card-details.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .card-details-inner {
+      overflow: hidden;
+    }
+
+    .node-dot {
+      transition: all 0.35s ease;
+    }
+
+    .node-dot.active-node {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 6px rgba(200, 169, 110, 0.18), 0 0 18px rgba(243, 229, 171, 0.7);
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #9a7b42, #c8a96e, #f3e5ab, #c8a96e);
+      background-size: 200% 100%;
+      animation: shimmer 5s linear infinite;
+      box-shadow: 0 0 12px rgba(200, 169, 110, 0.45);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4b87d 0%, #b59253 100%);
+      color: #0a0a0c;
+      transition: all 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 20px rgba(200, 169, 110, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-gold {
+      border: 1px solid rgba(200, 169, 110, 0.45);
+      color: #e8dcc4;
+      background: rgba(200, 169, 110, 0.06);
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(200, 169, 110, 0.16);
+      border-color: rgba(243, 229, 171, 0.75);
+      transform: translateY(-1px);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0c; }
+    ::-webkit-scrollbar-thumb { background: rgba(200, 169, 110, 0.35); border-radius: 9999px; }
+
+    /* Full-frame obsidian & gold photo presentation */
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(200, 169, 110, 0.06), #0b0b0e 75%);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      object-position: center top;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.015);
+    }
+
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 160px;
+      padding: 1.5rem;
+      text-align: center;
+      color: #c8a96e;
+    }
+
+    .photo-frame.img-missing img { display: none; }
+    .photo-frame.img-missing .photo-fallback { display: flex; }
+
+    .luxury-card.locked-card {
+      background: linear-gradient(145deg, rgba(16, 16, 20, 0.85), rgba(10, 10, 12, 0.94));
+      border-color: rgba(200, 169, 110, 0.12);
+      opacity: 0.88;
+    }
+
+    .node-dot.locked-node {
+      background: #0e0e12;
+      border-color: rgba(200, 169, 110, 0.35);
+      color: rgba(200, 169, 110, 0.55);
+      cursor: default;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-white">
+  <canvas id="confetti-canvas"></canvas>
+  <div class="watermark" aria-hidden="true">The Royal Son</div>
+
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 pb-24">
+    <header class="text-center mb-10 sm:mb-12">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.35em] text-gold/80 mb-3">
+        A 7-Day Journey to the Big Day
+      </p>
+      <div class="mb-3">
+        <span id="header-status-pill" class="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] px-3.5 py-1 rounded-full border border-gold/35 bg-gold/10 text-gold-light font-medium">
+          Waiting for Day 1
+        </span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-wide gold-text mb-3">
+        Sherman George
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-400 font-light tracking-wide max-w-xl mx-auto">
+        Counting down to January 5 &bull; Reflections, clarity, and momentum
+      </p>
+    </header>
+
+    <section class="luxury-card rounded-2xl p-6 sm:p-8 mb-8 sm:mb-10" aria-label="Live Countdown">
+      <div class="flex flex-col items-center">
+        <span id="countdown-status" class="text-[11px] uppercase tracking-[0.28em] text-zinc-400 mb-5">
+          Time Remaining Until January 5, 2027 &bull; 12:00 AM AST
+        </span>
+
+        <div class="grid grid-cols-4 gap-2 sm:gap-5 w-full max-w-lg mb-7">
+          <div class="bg-black/40 border border-gold/15 rounded-xl py-3 sm:py-4 px-2 text-center">
+            <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-semibold text-white tabular-nums">07</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-gold/80 mt-1">Days</div>
+          </div>
+          <div class="bg-black/40 border border-gold/15 rounded-xl py-3 sm:py-4 px-2 text-center">
+            <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-semibold text-white tabular-nums">00</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-gold/80 mt-1">Hours</div>
+          </div>
+          <div class="bg-black/40 border border-gold/15 rounded-xl py-3 sm:py-4 px-2 text-center">
+            <div id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-semibold text-white tabular-nums">00</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-gold/80 mt-1">Mins</div>
+          </div>
+          <div class="bg-black/40 border border-gold/15 rounded-xl py-3 sm:py-4 px-2 text-center">
+            <div id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-semibold text-gold-light tabular-nums">00</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-gold/80 mt-1">Secs</div>
+          </div>
+        </div>
+
+        <div class="w-full max-w-lg">
+          <div class="flex justify-between items-center text-[11px] text-zinc-400 mb-2">
+            <span class="tracking-wider uppercase">Journey Progress</span>
+            <span id="progress-label" class="text-champagne font-medium tabular-nums">0.0%</span>
+          </div>
+          <div class="h-2 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+            <div id="progress-bar" class="progress-bar-fill h-full rounded-full transition-all duration-700" style="width: 0%;"></div>
+          </div>
+          <div class="flex justify-between text-[10px] text-zinc-500 mt-2">
+            <span>Day 1 &bull; Reflect</span>
+            <span>The Big Day &bull; Jan 5</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+          <button id="btn-play" type="button" class="btn-gold rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-widest cursor-pointer flex items-center gap-2">
+            <svg id="play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.344-5.891a1.5 1.5 0 000-2.538L6.3 2.84z" />
+            </svg>
+            <span id="play-label">Play Timeline</span>
+          </button>
+
+          <button id="btn-celebrate" type="button" class="btn-outline-gold rounded-full px-6 py-2.5 text-xs sm:text-sm font-medium uppercase tracking-widest cursor-pointer flex items-center gap-2">
+            <span>Celebrate</span>
+          </button>
+
+          <button id="btn-share" type="button" class="btn-outline-gold rounded-full px-6 py-2.5 text-xs sm:text-sm font-medium uppercase tracking-widest cursor-pointer flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span id="share-label">Copy Share Link</span>
+          </button>
+        </div>
+        <p id="share-toast" class="text-[11px] text-gold-light/90 mt-3 h-4 opacity-0 transition-opacity duration-300">
+          Link copied — personal notes remain private on your device.
+        </p>
+      </div>
+    </section>
+
+    <section aria-label="7-Day Birthday Timeline" class="relative">
+      <div class="flex items-center justify-between mb-6 px-1">
+        <h2 class="font-serif text-lg sm:text-xl text-champagne tracking-wider">The 7-Day Ascent</h2>
+        <span class="text-[11px] text-zinc-400">Tap any day to reflect or add a note</span>
+      </div>
+
+      <div class="relative pl-9 sm:pl-12">
+        <div class="timeline-track absolute left-3 sm:left-4 top-6 bottom-6 w-[2px] rounded-full">
+          <div id="timeline-track-fill" class="timeline-track-fill w-full rounded-full" style="height: 0%;"></div>
+        </div>
+        <div id="timeline-container" class="space-y-4 sm:space-y-5"></div>
+      </div>
+    </section>
+
+    <footer class="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
+      <span>A 7-Day Journey &bull; Counting down to January 5</span>
+      <button id="btn-owner-preview" type="button" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 hover:border-gold/35 text-zinc-500 hover:text-gold-light transition-colors cursor-pointer" aria-pressed="false">
+        <span id="owner-preview-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-600 transition-colors"></span>
+        <span id="owner-preview-label">Preview All Days (Owner): Off</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    const TARGET_ISO = '2027-01-05T00:00:00-04:00';
+    const START_ISO  = '2026-12-29T00:00:00-04:00';
+    const STORAGE_KEY = 'sherman_bday_notes_v2';
+
+    const DAYS = [
+      {
+        id: 'day-1', dateStr: '2026-12-29', unlockIso: '2026-12-29T00:00:00-04:00',
+        dayLabel: 'Day 1', displayDate: 'Tue, Dec 29', daysOut: '7 Days Out', title: 'REFLECT',
+        teaser: 'Before stepping forward, honor the ground that carried you here.',
+        quote: 'Wisdom is not what happens to you—it is what you keep after the noise fades.',
+        prompt: 'What is one quiet win from this past year that you haven’t given yourself enough credit for?',
+        image: '1000960814.jpg', imageAlt: 'Reflect',
+        reflection: 'Before you rush into what is next, pause and honor where you have been. Take a quiet, honest inventory of the year behind you—the moments that stretched you, the lessons earned the hard way, the quiet wins nobody else saw.',
+        isFinale: false,
+      },
+      {
+        id: 'day-2', dateStr: '2026-12-30', unlockIso: '2026-12-30T00:00:00-04:00',
+        dayLabel: 'Day 2', displayDate: 'Wed, Dec 30', daysOut: '6 Days Out', title: 'PURGE',
+        teaser: 'Not everything that made it this far deserves the next chapter.',
+        quote: 'Every time you release what drains you, you make room for what multiplies you.',
+        prompt: 'What habit, commitment, or energy are you leaving behind before January 5?',
+        image: '1000960952.jpg', imageAlt: 'Purge',
+        reflection: 'Growth demands space. Look closely at what actually elevated your life—and be ruthless about releasing what no longer earns its keep.',
+        isFinale: false,
+      },
+      {
+        id: 'day-3', dateStr: '2026-12-31', unlockIso: '2026-12-31T00:00:00-04:00',
+        dayLabel: 'Day 3', displayDate: 'Thu, Dec 31', daysOut: '5 Days Out', title: 'CLOSE',
+        teaser: 'A clean finish gives the new beginning its full dignity.',
+        quote: 'Close the door gently, but lock it completely—unfinished chapters steal tomorrow’s focus.',
+        prompt: 'What open loop or unspoken weight can you finally seal before midnight?',
+        image: '1000960951.jpg', imageAlt: 'Close',
+        reflection: 'Endings deserve respect. As the calendar itself closes out the year, seal every open loop you can so your next chapter starts clean.',
+        isFinale: false,
+      },
+      {
+        id: 'day-4', dateStr: '2027-01-01', unlockIso: '2027-01-01T00:00:00-04:00',
+        dayLabel: 'Day 4', displayDate: 'Fri, Jan 1', daysOut: '4 Days Out', title: 'RECALIBRATE',
+        teaser: 'The calendar resets the noise; only you can reset the compass.',
+        quote: 'Direction always matters more than speed—aim true, then move.',
+        prompt: 'Which daily rhythm needs to tighten up so it matches the man you are becoming?',
+        image: '1000960812.jpg', imageAlt: 'Recalibrate',
+        reflection: 'A new year resets the noise, but your compass is yours to set. Realign your daily rhythm with the man you are becoming.',
+        isFinale: false,
+      },
+      {
+        id: 'day-5', dateStr: '2027-01-02', unlockIso: '2027-01-02T00:00:00-04:00',
+        dayLabel: 'Day 5', displayDate: 'Sat, Jan 2', daysOut: '3 Days Out', title: 'FORTIFY',
+        teaser: 'Peace is never accidental—it is guarded by standards.',
+        quote: 'Protect your mind, guard your time, and stay selective about who gets a seat at your table.',
+        prompt: 'What boundary or standard are you reinforcing for this next lap?',
+        image: '1000960954.jpg', imageAlt: 'Fortify',
+        reflection: 'Peace is built on standards. Strengthen the walls around your time, your mind, and your circle.',
+        isFinale: false,
+      },
+      {
+        id: 'day-6', dateStr: '2027-01-03', unlockIso: '2027-01-03T00:00:00-04:00',
+        dayLabel: 'Day 6', displayDate: 'Sun, Jan 3', daysOut: '2 Days Out', title: 'CREATE',
+        teaser: 'Clarity without execution is just a daydream.',
+        quote: 'Intention sets the spark, but creation is what leaves a mark.',
+        prompt: 'What is one tangible thing you are committing to build first?',
+        image: '1000960955.jpg', imageAlt: 'Create',
+        reflection: 'With a clear mind and a fortified foundation, shift into building mode and pour your focus into something tangible.',
+        isFinale: false,
+      },
+      {
+        id: 'day-7', dateStr: '2027-01-04', unlockIso: '2027-01-04T00:00:00-04:00',
+        dayLabel: 'Day 7', displayDate: 'Mon, Jan 4', daysOut: '1 Day Out', title: 'STILLNESS',
+        teaser: 'The quiet strength right before the turn.',
+        quote: 'No rushing, no proving—just gratitude, composure, and readiness.',
+        prompt: 'What are you most deeply grateful for tonight on the eve of the big day?',
+        image: '1000960953.jpg', imageAlt: 'Stillness',
+        reflection: 'The calm before the turn. No rushing, no proving, no noise—just stillness and quiet confidence.',
+        isFinale: false,
+      },
+      {
+        id: 'day-8', dateStr: '2027-01-05', unlockIso: '2027-01-05T00:00:00-04:00',
+        dayLabel: 'Birthday Finale', displayDate: 'Tue, Jan 5, 2027', daysOut: 'Birthday', title: 'THE TURN',
+        teaser: 'The day the entire week has been building toward.',
+        quote: 'Step into the new lap with clarity, composure, and gratitude. Celebrate life.',
+        prompt: 'Write a birthday toast or promise to yourself for the year ahead.',
+        image: '1000960814.jpg', imageAlt: 'The Turn',
+        reflection: 'Here it is—the day that has been building all week. Celebrate life, celebrate growth, and step boldly into this new lap.',
+        isFinale: true,
+      },
+    ];
+
+    let activeIndex = 0;
+    let isPlaying = false;
+    let playTimer = null;
+    let hasCelebratedAuto = false;
+    let ownerPreviewMode = false;
+
+    const isDayUnlocked = (day) => ownerPreviewMode || Date.now() >= new Date(day.unlockIso).getTime();
+    const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
+    const formatHMS = (ms) => {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      return `${pad2(Math.floor(s / 3600))}:${pad2(Math.floor((s % 3600) / 60))}:${pad2(s % 60)}`;
+    };
+    const escapeHtml = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    function loadNotes() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveNote(dayId, text) {
+      try { const n = loadNotes(); n[dayId] = text; localStorage.setItem(STORAGE_KEY, JSON.stringify(n)); } catch {}
+    }
+
+    function getASTDateString() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Dominica', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch {
+        const d = new Date();
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      }
+    }
+
+    function updateHeaderStatusPill() {
+      const pill = document.getElementById('header-status-pill');
+      if (!pill) return;
+      const now = Date.now();
+      const firstUnlock = new Date(DAYS[0].unlockIso).getTime();
+      const finaleUnlock = new Date(DAYS[DAYS.length - 1].unlockIso).getTime();
+      if (ownerPreviewMode) { pill.textContent = 'Owner Preview • All Days Unlocked'; return; }
+      if (now < firstUnlock) { pill.textContent = 'Waiting for Day 1'; return; }
+      if (now >= finaleUnlock) { pill.textContent = 'The Turn Is Live • Celebrate'; return; }
+      const liveDays = DAYS.slice(0, 7).filter((d) => now >= new Date(d.unlockIso).getTime()).length;
+      pill.textContent = `Day ${liveDays} of 7 Live`;
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      const notes = loadNotes();
+      const todayAST = getASTDateString();
+      const now = Date.now();
+      const unlockedFlags = DAYS.map((d) => isDayUnlocked(d));
+      const nextLockedIndex = unlockedFlags.findIndex((u) => !u);
+      const latestUnlocked = unlockedFlags.lastIndexOf(true);
+      activeIndex = latestUnlocked !== -1 ? latestUnlocked : 0;
+
+      container.innerHTML = '';
+
+      DAYS.forEach((day, index) => {
+        const isUnlocked = unlockedFlags[index];
+        const isNextLocked = index === nextLockedIndex;
+        const isToday = day.dateStr === todayAST;
+        const isOpen = isUnlocked && index === activeIndex;
+        const savedNote = notes[day.id] || '';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative';
+        wrapper.dataset.index = index;
+
+        const node = document.createElement('button');
+        node.type = 'button';
+        node.className = `node-dot absolute -left-9 sm:-left-12 top-6 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center border-2 z-10 ${
+          !isUnlocked ? 'locked-node' : day.isFinale ? 'bg-gold border-gold-light text-obsidian cursor-pointer' : 'bg-obsidian border-gold/70 text-gold cursor-pointer'
+        } ${isOpen ? 'active-node' : ''}`;
+        node.innerHTML = !isUnlocked ? '<span class="text-[10px]">🔒</span>' : day.isFinale ? '<span class="w-2.5 h-2.5 rounded-full bg-obsidian"></span>' : `<span class="w-2 h-2 rounded-full ${isOpen ? 'bg-gold-light' : 'bg-gold/70'}"></span>`;
+        if (isUnlocked) node.addEventListener('click', () => { stopPlayback(); selectDay(index, day.isFinale); });
+
+        const card = document.createElement('article');
+        card.className = `luxury-card rounded-2xl overflow-hidden ${!isUnlocked ? 'locked-card' : day.isFinale ? 'finale-card' : ''} ${isOpen ? 'active-card' : ''}`;
+
+        if (!isUnlocked) {
+          const remainingMs = new Date(day.unlockIso).getTime() - now;
+          card.innerHTML = `
+            <div class="p-4 sm:p-5 select-none">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.2em] font-medium text-zinc-500">${day.dayLabel} &bull; ${day.displayDate}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full border border-gold/25 bg-gold/5 text-gold/80">🔒 Locked</span>
+                </div>
+                ${isNextLocked ? `<span id="next-unlock-timer" class="text-[10px] sm:text-[11px] font-medium tabular-nums text-gold-light bg-black/50 border border-gold/25 rounded-full px-2.5 py-0.5">Unlocks in ${formatHMS(remainingMs)}</span>` : ''}
+              </div>
+              <h3 class="font-serif text-base sm:text-lg text-zinc-400 font-medium tracking-wide mb-1.5">${day.title}</h3>
+              <p class="text-xs sm:text-sm text-zinc-500 italic font-light">"${escapeHtml(day.teaser)}"</p>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="card-header p-4 sm:p-5 cursor-pointer select-none flex items-start sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="text-[11px] uppercase tracking-[0.2em] font-medium ${day.isFinale ? 'text-gold-light' : 'text-gold'}">${day.dayLabel} &bull; ${day.displayDate}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full border ${day.isFinale ? 'border-gold/50 bg-gold/20 text-gold-light' : 'border-white/10 bg-white/5 text-zinc-300'}">${day.daysOut}</span>
+                  ${isToday ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-gold text-obsidian font-semibold uppercase tracking-wider">Today</span>' : ''}
+                </div>
+                <h3 class="font-serif text-base sm:text-lg ${day.isFinale ? 'gold-text font-semibold' : 'text-white font-medium'} tracking-wide">${day.title}</h3>
+              </div>
+              <svg class="chevron w-5 h-5 text-gold/70 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+
+            <div class="card-details ${isOpen ? 'open' : ''}">
+              <div class="card-details-inner">
+                <div class="px-4 sm:px-5 pb-5 pt-1 border-t border-white/5">
+                  <p class="text-sm text-zinc-300 leading-relaxed mb-4 mt-3 font-light">${escapeHtml(day.reflection)}</p>
+                  <figure class="photo-frame">
+                    <img src="${day.image}" alt="${escapeHtml(day.imageAlt || day.title)}" loading="lazy" onerror="this.parentElement.classList.add('img-missing')" />
+                    <div class="photo-fallback">
+                      <span class="text-[11px] uppercase tracking-[0.22em] text-gold/90 mb-1">${day.title} Photo</span>
+                      <span class="text-xs text-zinc-400">Place <code class="text-gold-light">${day.image}</code> in the same folder on Netlify</span>
+                    </div>
+                  </figure>
+                  <blockquote class="border-l-2 border-gold/60 pl-3.5 italic text-sm text-gold-light/95 mb-4">“${escapeHtml(day.quote)}”</blockquote>
+                  <label class="block text-xs text-zinc-400 mb-1.5" for="note-${day.id}">${escapeHtml(day.prompt)}</label>
+                  <textarea id="note-${day.id}" rows="2" placeholder="Private note (saved only on your device)..." class="w-full rounded-xl bg-black/50 border border-white/10 focus:border-gold/50 focus:outline-none px-3.5 py-2.5 text-sm text-zinc-200">${escapeHtml(savedNote)}</textarea>
+                </div>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('.card-header').addEventListener('click', () => {
+            stopPlayback();
+            const details = card.querySelector('.card-details');
+            const isCurrentlyOpen = details.classList.contains('open');
+            activeIndex = index;
+            document.querySelectorAll('#timeline-container .card-details').forEach((el, i) => {
+              const shouldOpen = i === index ? !isCurrentlyOpen : false;
+              el.classList.toggle('open', shouldOpen);
+              const chev = el.parentElement.querySelector('.chevron');
+              if (chev) chev.classList.toggle('rotate-180', shouldOpen);
+            });
+            document.querySelectorAll('#timeline-container article').forEach((el, i) => el.classList.toggle('active-card', i === index));
+            document.querySelectorAll('#timeline-container .node-dot').forEach((el, i) => el.classList.toggle('active-node', i === index));
+          });
+
+          card.querySelector('textarea').addEventListener('input', (e) => saveNote(day.id, e.target.value));
+        }
+
+        wrapper.appendChild(node);
+        wrapper.appendChild(card);
+        container.appendChild(wrapper);
+      });
+
+      updateTrackFill();
+    }
+
+    function selectDay(index, triggerConfetti = false) {
+      if (!isDayUnlocked(DAYS[index])) return;
+      activeIndex = index;
+      renderTimeline();
+      const target = document.querySelector(`#timeline-container [data-index="${index}"]`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (triggerConfetti) launchConfetti(90);
+    }
+
+    function updateTrackFill() {
+      const fill = document.getElementById('timeline-track-fill');
+      if (!fill) return;
+      const unlockedCount = DAYS.filter((d) => isDayUnlocked(d)).length;
+      const pct = Math.max(0, Math.min(100, ((unlockedCount - 1) / (DAYS.length - 1)) * 100));
+      fill.style.height = `${pct}%`;
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      clearTimeout(playTimer);
+      document.getElementById('play-label').textContent = 'Play Timeline';
+    }
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      if (isPlaying) { stopPlayback(); return; }
+      const unlockedIndices = DAYS.map((d, i) => (isDayUnlocked(d) ? i : -1)).filter((i) => i !== -1);
+      if (!unlockedIndices.length) return;
+      isPlaying = true;
+      document.getElementById('play-label').textContent = 'Pause';
+      let step = 0;
+      const runStep = () => {
+        if (!isPlaying || step >= unlockedIndices.length) { stopPlayback(); return; }
+        const idx = unlockedIndices[step++];
+        selectDay(idx, DAYS[idx].isFinale);
+        playTimer = setTimeout(runStep, 1800);
+      };
+      runStep();
+    });
+
+    document.getElementById('btn-owner-preview').addEventListener('click', () => {
+      ownerPreviewMode = !ownerPreviewMode;
+      const btn = document.getElementById('btn-owner-preview');
+      const dot = document.getElementById('owner-preview-dot');
+      const lbl = document.getElementById('owner-preview-label');
+      btn.setAttribute('aria-pressed', String(ownerPreviewMode));
+      dot.className = `w-1.5 h-1.5 rounded-full transition-colors ${ownerPreviewMode ? 'bg-gold-light' : 'bg-zinc-600'}`;
+      lbl.textContent = `Preview All Days (Owner): ${ownerPreviewMode ? 'On' : 'Off'}`;
+      updateHeaderStatusPill();
+      renderTimeline();
+    });
+
+    document.getElementById('btn-share').addEventListener('click', async () => {
+      const toast = document.getElementById('share-toast');
+      try { await navigator.clipboard.writeText(window.location.href); } catch {}
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2600);
+    });
+
+    // Canvas confetti
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 120) {
+      const colors = ['#c8a96e', '#f3e5ab', '#e8dcc4', '#ffffff', '#9a7b42'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 6 + Math.random() * 6,
+          h: 9 + Math.random() * 8,
+          vy: 2.2 + Math.random() * 3.6,
+          vx: (Math.random() - 0.5) * 2.4,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.14,
+          color: colors[i % colors.length],
+        });
+      }
+    }
+    document.getElementById('btn-celebrate').addEventListener('click', () => launchConfetti(140));
+
+    (function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.y < canvas.height + 30);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      }
+      requestAnimationFrame(animateConfetti);
+    })();
+
+    function tickCountdown() {
+      const now = Date.now();
+      const targetMs = new Date(TARGET_ISO).getTime();
+      const startMs = new Date(START_ISO).getTime();
+      const diff = Math.max(0, targetMs - now);
+      const totalSec = Math.floor(diff / 1000);
+      const daysInclusive = diff === 0 ? 0 : Math.ceil(diff / 86400000);
+
+      document.getElementById('cd-days').textContent = pad2(daysInclusive);
+      document.getElementById('cd-hours').textContent = pad2(Math.floor((totalSec % 86400) / 3600));
+      document.getElementById('cd-minutes').textContent = pad2(Math.floor((totalSec % 3600) / 60));
+      document.getElementById('cd-seconds').textContent = pad2(totalSec % 60);
+
+      const pct = Math.max(0, Math.min(100, ((now - startMs) / (targetMs - startMs)) * 100));
+      document.getElementById('progress-bar').style.width = `${pct.toFixed(1)}%`;
+      document.getElementById('progress-label').textContent = `${pct.toFixed(1)}%`;
+
+      if (diff === 0 && !hasCelebratedAuto) {
+        hasCelebratedAuto = true;
+        document.getElementById('countdown-status').textContent = 'Happy Birthday • The Turn Has Arrived';
+        launchConfetti(180);
+      }
+
+      const nextTimer = document.getElementById('next-unlock-timer');
+      if (nextTimer) {
+        const nextNode = DAYS.find((d) => !isDayUnlocked(d));
+        if (nextNode) {
+          const rem = new Date(nextNode.unlockIso).getTime() - now;
+          if (rem <= 0) { renderTimeline(); } else { nextTimer.textContent = `Unlocks in ${formatHMS(rem)}`; }
+        }
+      }
+
+      updateHeaderStatusPill();
+    }
+
+    updateHeaderStatusPill();
+    renderTimeline();
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+  </script>
+</body>
+</html>
