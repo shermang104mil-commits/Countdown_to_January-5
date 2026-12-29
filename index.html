@@ -369,20 +369,25 @@
         <p class="text-[10px] uppercase tracking-[0.28em] text-gold/80 mb-2">A Personal Note</p>
         <h2 id="private-message-heading" class="font-serif text-xl sm:text-2xl text-champagne tracking-wide mb-2">Leave Me a Private Message</h2>
         <p class="text-sm text-zinc-400 font-light leading-relaxed mb-6">
-          If you'd like to share a thought or a message along the journey, you can send it here.
-          Your submission is sent privately through Formspree and will not be displayed on this page.
+          If you would like to share something outside the daily reflections, or simply have a thought you want to pass along, you are welcome to leave me a private message here at any time during the journey. This is entirely optional. Your message is sent privately and will not appear on this page.
         </p>
 
         <div data-fs-success class="form-status text-gold-light mb-3" role="status" aria-live="polite"></div>
         <div data-fs-error class="form-status text-red-300 mb-3" role="alert" aria-live="assertive"></div>
 
         <form id="private-message-form" action="https://formspree.io/f/xpprbbgv" method="POST" class="space-y-4">
-          <input type="hidden" name="_subject" value="Private message — January 5 Journey" />
+          <input type="hidden" name="_subject" value="General private message — A Seven-Day Journey" />
+          <input type="hidden" name="message_type" value="General private message" />
 
           <div>
-            <label for="visitor-name" class="block text-xs text-zinc-400 mb-1.5">Your Name <span class="text-zinc-600">(optional)</span></label>
-            <input class="private-form-field" type="text" id="visitor-name" name="name" placeholder="Your name" autocomplete="name" data-fs-field />
+            <label for="visitor-name" class="block text-xs text-zinc-400 mb-1.5">Your Name <span class="text-gold-light">(required if sending)</span></label>
+            <input class="private-form-field" type="text" id="visitor-name" name="name" placeholder="Your name" autocomplete="name" required data-fs-field />
             <span data-fs-error="name" class="block text-xs text-red-300 mt-1"></span>
+          </div>
+
+          <div>
+            <label for="visitor-whatsapp" class="block text-xs text-zinc-400 mb-1.5">Your WhatsApp Number <span class="text-zinc-600">(optional)</span></label>
+            <input class="private-form-field" type="tel" id="visitor-whatsapp" name="whatsapp" placeholder="Your WhatsApp number" autocomplete="tel" data-fs-field />
           </div>
 
           <div>
@@ -392,7 +397,7 @@
           </div>
 
           <div>
-            <label for="visitor-message" class="block text-xs text-zinc-400 mb-1.5">Your Message <span class="text-gold-light">*</span></label>
+            <label for="visitor-message" class="block text-xs text-zinc-400 mb-1.5">Your Message <span class="text-gold-light">(required only if you choose to send)</span></label>
             <textarea class="private-form-field" id="visitor-message" name="message" rows="5" placeholder="Write your private message here..." required data-fs-field></textarea>
             <span data-fs-error="message" class="block text-xs text-red-300 mt-1"></span>
           </div>
@@ -616,6 +621,45 @@
                   </figure>
                   <blockquote class="border-l-2 border-gold/60 pl-3.5 italic text-sm text-gold-light/95 mb-4">“${escapeHtml(day.quote)}”</blockquote>
                   <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${escapeHtml(day.prompt)}</p>
+
+                  <div class="mt-6 pt-5 border-t border-white/10">
+                    <h4 class="font-serif text-base text-champagne tracking-wide mb-2">Would You Like to Share Your Thoughts?</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">If you have something to say about today's reflection, or would like to share your answer to the question above with me, feel free to leave a private response below. Sharing is entirely your choice; you can also simply continue the journey without commenting.</p>
+                    <div data-fs-success class="form-status text-gold-light mb-3" role="status" aria-live="polite"></div>
+                    <div data-fs-error class="form-status text-red-300 mb-3" role="alert" aria-live="assertive"></div>
+                    <form id="daily-reflection-form-${index}" action="https://formspree.io/f/xpprbbgv" method="POST" class="space-y-3">
+                      <input type="hidden" name="_subject" value="Daily reflection response — ${escapeHtml(day.title)}" />
+                      <input type="hidden" name="message_type" value="Daily reflection response" />
+                      <input type="hidden" name="reflection_day" value="${escapeHtml(day.dayLabel)}" />
+                      <input type="hidden" name="reflection_date" value="${escapeHtml(day.displayDate)}" />
+                      <input type="hidden" name="reflection_title" value="${escapeHtml(day.title)}" />
+                      <input type="hidden" name="reflection_question" value="${escapeHtml(day.prompt)}" />
+                      <div>
+                        <label for="daily-name-${index}" class="block text-xs text-zinc-400 mb-1.5">Your Name <span class="text-gold-light">(required if sending)</span></label>
+                        <input class="private-form-field" type="text" id="daily-name-${index}" name="name" placeholder="Your name" autocomplete="name" required data-fs-field />
+                        <span data-fs-error="name" class="block text-xs text-red-300 mt-1"></span>
+                      </div>
+                      <div>
+                        <label for="daily-whatsapp-${index}" class="block text-xs text-zinc-400 mb-1.5">Your WhatsApp Number <span class="text-zinc-600">(optional)</span></label>
+                        <input class="private-form-field" type="tel" id="daily-whatsapp-${index}" name="whatsapp" placeholder="Your WhatsApp number" autocomplete="tel" data-fs-field />
+                      </div>
+                      <div>
+                        <label for="daily-email-${index}" class="block text-xs text-zinc-400 mb-1.5">Your Email <span class="text-zinc-600">(optional)</span></label>
+                        <input class="private-form-field" type="email" id="daily-email-${index}" name="email" placeholder="Your email address" autocomplete="email" data-fs-field />
+                        <span data-fs-error="email" class="block text-xs text-red-300 mt-1"></span>
+                      </div>
+                      <div>
+                        <label for="daily-message-${index}" class="block text-xs text-zinc-400 mb-1.5">Your Reflection <span class="text-gold-light">(required only if you choose to send)</span></label>
+                        <textarea class="private-form-field" id="daily-message-${index}" name="message" rows="4" placeholder="Share your thoughts, if you wish..." required data-fs-field></textarea>
+                        <span data-fs-error="message" class="block text-xs text-red-300 mt-1"></span>
+                      </div>
+                      <div class="hidden" aria-hidden="true">
+                        <label for="daily-website-${index}">Leave this field empty</label>
+                        <input type="text" id="daily-website-${index}" name="_gotcha" tabindex="-1" autocomplete="off" />
+                      </div>
+                      <button type="submit" data-fs-submit-btn class="btn-gold rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-widest cursor-pointer">Send My Reflection</button>
+                    </form>
+                  </div>
                 </div>
               </div>
             </div>
@@ -644,6 +688,10 @@
       });
 
       updateTrackFill();
+      // Re-initialize newly rendered daily response forms when a new day unlocks.
+      if (typeof window.initDailyReflectionForms === 'function') {
+        window.initDailyReflectionForms();
+      }
     }
 
     function selectDay(index, triggerConfetti = false) {
@@ -794,11 +842,24 @@
     setInterval(tickCountdown, 1000);
   </script>
 
-  <!-- Formspree AJAX integration for the private visitor message form -->
+  <!-- Formspree AJAX integration for daily reflection responses and the general private message -->
   <script>
     window.formspree = window.formspree || function () {
       (formspree.q = formspree.q || []).push(arguments);
     };
+
+    window.initDailyReflectionForms = function () {
+      document.querySelectorAll('#timeline-container form[id^="daily-reflection-form-"]').forEach((form) => {
+        if (form.dataset.formspreeInitialized === 'true') return;
+        formspree('initForm', {
+          formElement: form,
+          formId: 'xpprbbgv'
+        });
+        form.dataset.formspreeInitialized = 'true';
+      });
+    };
+
+    window.initDailyReflectionForms();
     formspree('initForm', {
       formElement: '#private-message-form',
       formId: 'xpprbbgv'
