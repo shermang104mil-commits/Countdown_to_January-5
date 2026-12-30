@@ -806,7 +806,7 @@
       const startMs = new Date(START_ISO).getTime();
       const diff = Math.max(0, targetMs - now);
       const totalSec = Math.floor(diff / 1000);
-      const daysInclusive = diff === 0 ? 0 : Math.ceil(diff / 86400000);
+      const daysInclusive = Math.floor(totalSec / 86400);
 
       document.getElementById('cd-days').textContent = pad2(daysInclusive);
       document.getElementById('cd-hours').textContent = pad2(Math.floor((totalSec % 86400) / 3600));
